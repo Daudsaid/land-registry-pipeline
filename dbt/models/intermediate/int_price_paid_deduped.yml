@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_price_paid_deduped
+    description: "Deduplicated Price Paid Data, one row per transaction_id."
+    columns:
+      - name: transaction_id
+        description: "Should be unique after dedup logic resolves A/C/D and known data anomalies."
+        tests:
+          - unique
+          - not_null

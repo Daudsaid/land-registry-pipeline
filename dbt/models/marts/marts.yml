@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_property_type
+    columns:
+      - name: property_type_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_geography
+    columns:
+      - name: geography_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_price_paid
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: property_type_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_property_type')
+              field: property_type_key
+      - name: geography_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_geography')
+              field: geography_key
+      - name: price
+        tests:
+          - not_null

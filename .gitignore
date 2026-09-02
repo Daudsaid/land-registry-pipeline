@@ -1,0 +1,28 @@
+# environment
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+
+# data files (never commit these — especially the 5.3GB complete file)
+*.csv
+*.txt
+data/
+sample.csv
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# jupyter
+.ipynb_checkpoints/
+
+# editor
+.vscode/
+.DS_Store

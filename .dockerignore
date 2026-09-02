@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+.git/
+.pytest_cache/
+notebooks/.ipynb_checkpoints/
+.env
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/

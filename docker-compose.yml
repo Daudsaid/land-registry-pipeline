@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: lrpipeline-postgres
+    environment:
+      POSTGRES_USER: lrpipeline
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: lrpipeline
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lrpipeline"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: lrpipeline-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: lrpipeline
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: lrpipeline
+      RAW_SCHEMA: raw
+      RAW_TABLE: price_paid
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  pgdata:
