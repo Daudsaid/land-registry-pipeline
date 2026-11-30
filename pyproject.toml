@@ -1,0 +1,30 @@
+[project]
+name = "lrpipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Daud Abdi", email = "daudsaidabdi@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "google-cloud-bigquery>=3.47.0",
+    "google-cloud-storage>=3.17.2",
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+lrpipeline = "lrpipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "dbt-bigquery>=1.12.4",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
