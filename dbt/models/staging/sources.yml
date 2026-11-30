@@ -1,8 +1,0 @@
-version: 2
-
-sources:
-  - name: raw
-    schema: raw
-    tables:
-      - name: price_paid
-        description: "Raw HM Land Registry Price Paid Data, loaded as-is from source CSVs."
