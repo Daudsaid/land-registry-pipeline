@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per calendar day.
+    columns:
+      - name: date_day
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_property
+    description: Junk dimension of property type, new-build flag and tenure.
+    columns:
+      - name: property_key
+        data_tests:
+          - unique
+          - not_null
+      - name: property_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "T", "F", "O"]
+      - name: tenure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["freehold", "leasehold", "unknown"]
+
+  - name: dim_location
+    description: One row per postcode, as of its most recent sale.
+    columns:
+      - name: postcode
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_sales
+    description: One row per transaction.
+    data_tests:
+      # No rows gained or lost. The other tests only check rows that exist,
+      # so they still pass if most of the table has silently disappeared.
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('stg_price_paid')
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+      - name: transfer_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: property_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_property')
+                field: property_key
+      - name: postcode
+        description: NULL for sales recorded without a postcode.
+        data_tests:
+          # relationships ignores NULLs, so only real postcodes are checked.
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: postcode
+
+  - name: mart_prices_monthly
+    description: Monthly standard-sale prices by district and property type.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - district
+              - year_month
+              - property_type_label
+    columns:
+      - name: district
+        data_tests:
+          - not_null
+      - name: year_month
+        data_tests:
+          - not_null
+      - name: property_type_label
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["detached", "semi-detached", "terraced", "flat/maisonette", "other"]

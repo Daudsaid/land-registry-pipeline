@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: lrpipeline-daud
+    schema: raw
+    tables:
+      - name: price_paid
+        description: >
+          HM Land Registry Price Paid Data, loaded by the lrpipeline Python
+          package. One row per transaction; every column is a STRING.

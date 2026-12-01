@@ -1,0 +1,25 @@
+name: land_registry
+version: "1.0.0"
+config-version: 2
+
+# Which connection in profiles.yml to use.
+profile: land_registry
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Keep false in the BigQuery sandbox (see models/marts/fct_sales.sql).
+  partition_fct_sales: false
+
+# Folder-level defaults: every model in a folder inherits these.
+models:
+  land_registry:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

@@ -1,0 +1,10 @@
+land_registry:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth  # uses `gcloud auth application-default login`
+      project: lrpipeline-daud
+      dataset: dbt_dev
+      location: europe-west2
+      threads: 4

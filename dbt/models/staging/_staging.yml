@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_price_paid
+    description: Cleaned, typed and decoded price paid transactions.
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+      - name: price
+        description: Sale price in whole pounds.
+        data_tests:
+          - not_null
+      - name: transfer_date
+        data_tests:
+          - not_null
+      - name: property_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "T", "F", "O"]
+      - name: property_type_label
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["detached", "semi-detached", "terraced", "flat/maisonette", "other"]
+      - name: old_new
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Y", "N"]
+      - name: is_new_build
+        data_tests:
+          - not_null
+      - name: duration
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["F", "L", "U"]
+      - name: tenure
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["freehold", "leasehold", "unknown"]
+      - name: ppd_category_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["A", "B"]
+      - name: is_standard_sale
+        description: True for category A (standard price paid) sales.
+        data_tests:
+          - not_null
+      - name: record_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["A", "C", "D"]
